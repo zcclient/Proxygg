@@ -1,0 +1,15 @@
+{
+  "name": "no-kit-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A fast, dependency-free web proxy you can mount inside any Node.js server.",
+  "main": "index.js",
+  "files": ["index.js", "lib/", "client/"],
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

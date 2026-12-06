@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- A minimal front end for a site that mounts No Kit Proxy at /p/.
+     The proxy needs no front-end code at all: any link or iframe pointing at
+     /p/https/<site>/<path> works. This just shows the usual "URL bar + iframe" setup. -->
+<meta charset="utf-8">
+<title>Proxy</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  form { display: flex; gap: 8px; padding: 8px; }
+  input { flex: 1; }
+  iframe { border: 0; width: 100%; height: calc(100% - 50px); }
+</style>
+<form id="f"><input id="u" placeholder="Search or enter address" autofocus><button>Go</button></form>
+<iframe id="frame"></iframe>
+<script>
+  var PREFIX = '/p/';
+  function encode(input) {
+    var s = input.trim();
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) {
+      // Not a URL: search for it, unless it looks like a domain.
+      s = /^[^\s]+\.[^\s]{2,}$/.test(s) ? 'https://' + s : 'https://duckduckgo.com/?q=' + encodeURIComponent(s);
+    }
+    var u = new URL(s);
+    return PREFIX + u.protocol.slice(0, -1) + '/' + u.host + u.pathname + u.search + u.hash;
+  }
+  document.getElementById('f').onsubmit = function (e) {
+    e.preventDefault();
+    document.getElementById('frame').src = encode(document.getElementById('u').value);
+  };
+</script>
