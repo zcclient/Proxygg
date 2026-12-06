@@ -1,10 +1,8 @@
 {
-  "name": "no-kit-proxy",
+  "name": "proxygg",
   "version": "1.0.0",
-  "private": true,
-  "description": "A fast, dependency-free web proxy you can mount inside any Node.js server.",
-  "main": "index.js",
-  "files": ["index.js", "lib/", "client/"],
+  "description": "Cine-OS No-Kit Proxy Backend",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
